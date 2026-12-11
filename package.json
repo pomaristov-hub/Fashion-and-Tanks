@@ -1,0 +1,39 @@
+{
+  "name": "fashion-and-tanks",
+  "version": "1.0.0",
+  "description": "Однопользовательская игра: танковый бой и модный редактор образов",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "ru.modnyykuturyer.game",
+    "productName": "Модный кутюрье",
+    "asar": true,
+    "compression": "store",
+    "files": [
+      "index.html",
+      "battle.html",
+      "fashion.html",
+      "main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Modnyy-Kuturyer-${version}-portable.${ext}"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fashion and Tanks</title>
+  <style>
+    :root { color-scheme: dark; --ink:#eff5df; --muted:#a4ab96; --lime:#c5ee70; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:radial-gradient(circle at 50% 0,#30372a 0,#171b15 48%,#10130f 100%); }
+    .shell { width:min(1120px,calc(100% - 40px)); margin:auto; padding:32px 0; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .mark { width:44px;height:44px;display:grid;place-items:center;border:1px solid #5d6a50;border-radius:14px;background:#252b20;color:var(--lime);font-size:22px; }
+    h1 { margin:0;font-size:24px;letter-spacing:-.04em; }
+    .badge { color:var(--muted);font-size:12px;border:1px solid #3d4636;padding:8px 11px;border-radius:999px; }
+    .hero { display:grid;grid-template-columns:1.15fr .85fr;gap:16px; }
+    .mode { min-height:360px;border:1px solid #3b4434;border-radius:24px;text-decoration:none;color:inherit;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:#20251d;transition:.18s; }
+    .mode:hover { transform:translateY(-4px);border-color:#69775c;box-shadow:0 18px 60px rgba(0,0,0,.28); }
+    .battle { background:linear-gradient(155deg,rgba(197,238,112,.12),transparent 55%),radial-gradient(circle at 72% 25%,#596344 0,#30382a 24%,#20251d 52%); }
+    .fashion { background:linear-gradient(155deg,rgba(255,126,181,.20),transparent 55%),radial-gradient(circle at 72% 25%,#8d6681 0,#50405a 25%,#29252d 52%); }
+    .mode-icon { position:absolute;right:30px;top:25px;font-size:88px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28)); }
+    .mode small { color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:.16em; }
+    .fashion small { color:#ffb0d2; }
+    .mode h2 { margin:8px 0 7px;font-size:36px;letter-spacing:-.05em; }
+    .mode p { max-width:430px;margin:0;color:var(--muted);line-height:1.6; }
+    .enter { margin-top:20px;display:inline-flex;align-items:center;gap:8px;color:#171a13;font-weight:900;background:var(--lime);width:max-content;padding:11px 14px;border-radius:12px; }
+    .fashion .enter { background:#ff94c4; }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr; }.mode { min-height:300px; }.mode-icon { font-size:64px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand"><div class="mark">F×T</div><h1>Fashion and Tanks</h1></div><div class="badge">Одиночная игра</div></header>
+    <section class="hero">
+      <a class="mode battle" href="battle.html"><span class="mode-icon">▰</span><small>Аркадный бой</small><h2>Стальной рубеж</h2><p>Удерживай оборону, уничтожай танки и переживай всё больше волн врагов.</p><span class="enter">Начать бой →</span></a>
+      <a class="mode fashion" href="fashion.html"><span class="mode-icon">✦</span><small>Творческий режим</small><h2>Модный кутюрье</h2><p>Подбирай причёску, наряд, макияж и обувь. Сохраняй понравившийся образ.</p><span class="enter">Создать образ →</span></a>
+    </section>
+  </main>
+</body>
+</html>

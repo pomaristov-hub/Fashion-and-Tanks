@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Модный кутюрье</title>
+  <style>
+    :root { --pink:#f45ba6; --pink2:#ff8bc3; --ink:#3c2450; --cream:#fff8fc; --line:#ead9ec; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:"Trebuchet MS",Arial,sans-serif; color:var(--ink); background:linear-gradient(135deg,#fff9fd 0%,#ffeaf5 55%,#f7efff 100%); overflow:hidden; }
+    .app { min-height:100vh; display:grid; grid-template-rows:74px 1fr; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:12px 28px; background:rgba(255,255,255,.88); border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; font-size:25px; font-weight:900; }
+    .brand-mark { width:48px; height:48px; border-radius:15px; display:grid; place-items:center; background:linear-gradient(135deg,#ff72b5,#b66cff); color:white; box-shadow:0 8px 20px #dfabd0; }
+    .header-actions { display:flex; gap:8px; }
+    button { border:0; cursor:pointer; font-family:inherit; color:var(--ink); }
+    .icon-btn { min-width:44px; height:44px; border-radius:14px; background:#fff; border:1px solid var(--line); font-size:20px; }
+    .icon-btn:hover { background:#fff0f8; transform:translateY(-1px); }
+    main { display:grid; grid-template-columns:minmax(260px,330px) 1fr minmax(260px,330px); gap:18px; padding:18px 22px 22px; min-height:0; }
+    .panel { background:rgba(255,255,255,.94); border:1px solid var(--line); border-radius:24px; box-shadow:0 14px 35px rgba(113,68,128,.10); min-height:0; }
+    .closet { padding:14px; display:flex; flex-direction:column; }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .tab { height:58px; border-radius:15px; background:#fbf5fc; font-size:11px; font-weight:800; }
+    .tab span { display:block; font-size:22px; margin-bottom:2px; }
+    .tab.active { background:linear-gradient(135deg,#ff86bc,#cd83ed); color:white; box-shadow:0 7px 16px #dfbadb; }
+    .items { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding-top:12px; overflow:auto; align-content:start; }
+    .item { aspect-ratio:1; border-radius:17px; border:2px solid transparent; background:#faf5fb; display:grid; place-items:center; font-size:41px; position:relative; transition:.16s; }
+    .item:hover { transform:scale(1.04); background:#fff0f7; }
+    .item.selected { border-color:var(--pink); background:#fff0f7; box-shadow:0 5px 14px #efcfde; }
+    .stage { position:relative; border-radius:28px; overflow:hidden; display:grid; place-items:center; background:radial-gradient(circle at 50% 42%,#fff 0 24%,#fdf1fa 61%,#ecdff8 100%); }
+    .stage::before { content:""; position:absolute; width:520px; height:520px; border-radius:50%; background:rgba(255,255,255,.72); border:2px solid rgba(255,255,255,.9); box-shadow:0 25px 60px rgba(169,119,166,.12); }
+    .character { position:absolute; width:270px; height:570px; z-index:2; }
+    .spark { position:absolute; color:#f0a2c7; font-size:25px; animation:float 3s ease-in-out infinite; }
+    .spark.a { left:12%; top:15%; } .spark.b { right:10%; top:24%; animation-delay:-1s; } .spark.c { left:17%; bottom:19%; animation-delay:-2s; }
+    @keyframes float { 50% { transform:translateY(-10px) rotate(12deg); } }
+    .hair-back { position:absolute; width:180px; height:220px; left:45px; top:35px; background:var(--hair,#9a5a3e); border-radius:90px 90px 54px 54px; z-index:1; }
+    .head { position:absolute; width:150px; height:172px; left:60px; top:75px; background:var(--skin,#f2c9a5); border-radius:48% 48% 44% 44%; z-index:3; box-shadow:inset 0 -12px 20px rgba(185,128,90,.08); }
+    .ear { position:absolute; width:28px; height:38px; top:145px; background:var(--skin,#f2c9a5); border-radius:50%; z-index:2; }
+    .ear.left { left:48px; } .ear.right { right:48px; }
+    .neck { position:absolute; width:62px; height:65px; left:104px; top:220px; background:var(--skin,#f2c9a5); z-index:2; }
+    .hair-top { position:absolute; width:165px; height:100px; left:53px; top:53px; background:var(--hair,#9a5a3e); border-radius:85px 85px 35px 35px; z-index:5; clip-path:polygon(0 0,100% 0,100% 61%,84% 47%,68% 73%,53% 42%,32% 76%,15% 45%,0 66%); }
+    .eye { position:absolute; width:14px; height:18px; border-radius:50%; background:#49313c; top:145px; z-index:6; }
+    .eye.left { left:93px; } .eye.right { right:93px; }
+    .eye::after { content:""; position:absolute; width:5px; height:5px; border-radius:50%; background:white; right:2px; top:3px; }
+    .brow { position:absolute; width:30px; height:7px; border-top:4px solid #604034; border-radius:50%; top:132px; z-index:6; }
+    .brow.left { left:85px; } .brow.right { right:85px; }
+    .nose { position:absolute; width:12px; height:17px; border-right:2px solid rgba(152,94,69,.35); border-bottom:2px solid rgba(152,94,69,.25); border-radius:50%; left:129px; top:170px; z-index:6; }
+    .mouth { position:absolute; width:40px; height:20px; left:115px; top:203px; z-index:7; border-radius:0 0 30px 30px; background:var(--lip,#c95f78); border:2px solid rgba(255,255,255,.25); }
+    .blush { position:absolute; width:35px; height:12px; top:183px; border-radius:50%; background:var(--blush,rgba(255,135,165,.28)); z-index:6; }
+    .blush.left { left:72px; } .blush.right { right:72px; }
+    .body { position:absolute; width:184px; height:270px; left:43px; top:265px; z-index:4; }
+    .dress { position:absolute; width:184px; height:270px; background:var(--dress,#ff7eb5); clip-path:polygon(23% 0,77% 0,88% 28%,100% 100%,0 100%,12% 28%); border-radius:25px 25px 18px 18px; box-shadow:inset 0 15px 25px rgba(255,255,255,.22); }
+    .dress::after { content:""; position:absolute; left:50%; top:75px; width:85px; height:85px; transform:translateX(-50%); border:8px solid rgba(255,255,255,.34); border-radius:50%; }
+    .belt { position:absolute; width:145px; height:20px; left:20px; top:103px; background:var(--belt,#ad4dc7); border-radius:20px; z-index:2; }
+    .arm { position:absolute; width:48px; height:220px; top:280px; background:var(--skin,#f2c9a5); border-radius:25px; z-index:3; }
+    .arm.left { left:13px; transform:rotate(8deg); } .arm.right { right:13px; transform:rotate(-8deg); }
+    .leg { position:absolute; width:55px; height:95px; left:108px; top:518px; background:var(--skin,#f2c9a5); z-index:2; border-radius:0 0 20px 20px; }
+    .leg.left { transform:translateX(-52px); } .leg.right { }
+    .shoe { position:absolute; width:66px; height:28px; top:586px; background:var(--shoe,#8d55bd); z-index:5; border-radius:35px 35px 12px 12px; }
+    .shoe.left { left:47px; } .shoe.right { right:47px; }
+    .right-panel { padding:18px; display:flex; flex-direction:column; }
+    .look-title { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:#9b739f; margin:3px 0 10px; }
+    .look-name { font-size:24px; font-weight:900; margin:0 0 14px; }
+    .palette { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-bottom:16px; }
+    .swatch { aspect-ratio:1; border-radius:50%; border:3px solid white; box-shadow:0 0 0 1px var(--line); }
+    .challenge { background:linear-gradient(135deg,#fff2f8,#f7efff); border-radius:18px; padding:14px; margin-bottom:12px; }
+    .challenge small { color:#9a7199; } .challenge strong { display:block; margin-top:5px; }
+    .right-actions { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .main-btn { height:54px; border-radius:16px; background:linear-gradient(135deg,#ff73ae,#b66be2); color:white; font-weight:900; box-shadow:0 9px 18px #dfbfde; }
+    .secondary-btn { height:54px; border-radius:16px; background:#fff; border:1px solid var(--line); font-weight:900; }
+    .toast { position:absolute; left:50%; bottom:28px; transform:translate(-50%,20px); z-index:20; background:#3d2a4d; color:white; border-radius:14px; padding:12px 18px; opacity:0; transition:.25s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:950px) { main { grid-template-columns:240px 1fr; } .right-panel { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><div class="brand-mark">✦</div><span>Модный кутюрье</span></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="reset" title="Начать сначала">↺</button>
+        <button class="icon-btn" id="random" title="Случайный образ">✦</button>
+      </div>
+    </header>
+    <main>
+      <aside class="panel closet">
+        <div class="tabs">
+          <button class="tab active" data-category="hair"><span>✂</span>Причёска</button>
+          <button class="tab" data-category="dress"><span>👗</span>Платья</button>
+          <button class="tab" data-category="makeup"><span>💄</span>Макияж</button>
+          <button class="tab" data-category="shoes"><span>👠</span>Обувь</button>
+        </div>
+        <div class="items" id="items"></div>
+      </aside>
+      <section class="panel stage" id="stage">
+        <span class="spark a">✦</span><span class="spark b">✧</span><span class="spark c">✦</span>
+        <div class="character" id="character">
+          <div class="hair-back"></div><div class="ear left"></div><div class="ear right"></div>
+          <div class="neck"></div><div class="head"></div><div class="hair-top"></div>
+          <div class="brow left"></div><div class="brow right"></div>
+          <div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="blush left"></div><div class="blush right"></div><div class="mouth"></div>
+          <div class="arm left"></div><div class="arm right"></div>
+          <div class="body"><div class="dress"></div><div class="belt"></div></div>
+          <div class="leg left"></div><div class="leg right"></div><div class="shoe left"></div><div class="shoe right"></div>
+        </div>
+      </section>
+      <aside class="panel right-panel">
+        <div class="look-title">Твой образ</div><h2 class="look-name" id="lookName">Розовая мечта</h2>
+        <div class="palette" id="palette"></div>
+        <div class="challenge"><small>Задание стилиста</small><strong id="challenge">Создай образ для вечеринки ✨</strong></div>
+        <div class="challenge"><small>Баллы за стиль</small><strong id="score">120 / 150</strong></div>
+        <div class="right-actions">
+          <button class="secondary-btn" id="save">Сохранить</button>
+          <button class="main-btn" id="finish">Готово</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const catalog = {
+      hair: [
+        {icon:"🟤",name:"Карамель",color:"#9a5a3e"},
+        {icon:"🟡",name:"Медовый блонд",color:"#d3a95f"},
+        {icon:"⚫",name:"Ночной брюн",color:"#302634"},
+        {icon:"🔴",name:"Ягодный",color:"#8d385f"},
+        {icon:"🩷",name:"Розовый",color:"#e88aae"},
+        {icon:"🔵",name:"Морской",color:"#6494bd"}
+      ],
+      dress: [
+        {icon:"🌸",name:"Розовая мечта",color:"#ff7eb5",belt:"#ad4dc7",score:30},
+        {icon:"🦋",name:"Лавандовая",color:"#9d82de",belt:"#7347ad",score:25},
+        {icon:"💙",name:"Летняя ночь",color:"#69a8db",belt:"#3d73a8",score:28},
+        {icon:"🍀",name:"Мятная",color:"#69cdb2",belt:"#3e9d86",score:24},
+        {icon:"🍓",name:"Клубничная",color:"#ed6a78",belt:"#ba4457",score:32},
+        {icon:"🌞",name:"Солнечная",color:"#f6bc50",belt:"#d58a35",score:27}
+      ],
+      makeup: [
+        {icon:"💗",name:"Розовый блеск",lip:"#c95f78",blush:"rgba(255,135,165,.28)",score:20},
+        {icon:"🍒",name:"Ягодные губы",lip:"#a52f4f",blush:"rgba(202,85,112,.22)",score:24},
+        {icon:"🧡",name:"Персиковый",lip:"#df886a",blush:"rgba(255,168,125,.25)",score:18},
+        {icon:"🍑",name:"Нежный нюд",lip:"#bd7d76",blush:"rgba(240,160,150,.22)",score:16},
+        {icon:"💜",name:"Лиловый",lip:"#9d6aa4",blush:"rgba(205,151,208,.25)",score:22},
+        {icon:"❤️",name:"Красная помада",lip:"#b9364a",blush:"rgba(255,145,150,.18)",score:26}
+      ],
+      shoes: [
+        {icon:"👠",name:"Розовые туфли",color:"#8d55bd"},
+        {icon:"🩰",name:"Бежевые балетки",color:"#d99d78"},
+        {icon:"👢",name:"Зимние ботинки",color:"#6b5068"},
+        {icon:"🥾",name:"Модные сапоги",color:"#9c6c56"},
+        {icon:"👟",name:"Белые кроссовки",color:"#e7edf2"},
+        {icon:"✨",name:"Золотые каблуки",color:"#cda64b"}
+      ]
+    };
+    const names = ["Розовая мечта","Лавандовый вечер","Морская принцесса","Мятная свежесть","Ягодная фея","Золотой стиль"];
+    let category="hair";
+    let selected={hair:0,dress:0,makeup:0,shoes:0};
+    const items=document.getElementById("items");
+    function renderItems(){
+      items.innerHTML="";
+      catalog[category].forEach((item,i)=>{
+        const button=document.createElement("button");
+        button.className="item"+(selected[category]===i?" selected":"");
+        button.textContent=item.icon;
+        button.title=item.name;
+        button.onclick=()=>{selected[category]=i;applyLook();renderItems();};
+        items.appendChild(button);
+      });
+    }
+    function applyLook(){
+      const hair=catalog.hair[selected.hair], dress=catalog.dress[selected.dress], makeup=catalog.makeup[selected.makeup], shoes=catalog.shoes[selected.shoes];
+      document.documentElement.style.setProperty("--hair",hair.color);
+      document.documentElement.style.setProperty("--dress",dress.color);
+      document.documentElement.style.setProperty("--belt",dress.belt);
+      document.documentElement.style.setProperty("--lip",makeup.lip);
+      document.documentElement.style.setProperty("--blush",makeup.blush);
+      document.documentElement.style.setProperty("--shoe",shoes.color);
+      document.getElementById("lookName").textContent=dress.name;
+      const score=70+dress.score+makeup.score+(selected.hair+selected.shoes)*4;
+      document.getElementById("score").textContent=score+" / 150";
+      const palette=document.getElementById("palette");
+      palette.innerHTML="";
+      [hair.color,dress.color,dress.belt,makeup.lip,shoes.color].forEach(c=>{
+        const swatch=document.createElement("span");swatch.className="swatch";swatch.style.background=c;palette.appendChild(swatch);
+      });
+    }
+    document.querySelectorAll(".tab").forEach(tab=>{
+      tab.onclick=()=>{document.querySelector(".tab.active").classList.remove("active");tab.classList.add("active");category=tab.dataset.category;renderItems();}
+    });
+    function toast(text){const el=document.getElementById("toast");el.textContent=text;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1900);}
+    document.getElementById("random").onclick=()=>{
+      for(const key of Object.keys(catalog)) selected[key]=Math.floor(Math.random()*catalog[key].length);
+      applyLook();renderItems();toast("Новый образ готов!");
+    };
+    document.getElementById("reset").onclick=()=>{selected={hair:0,dress:0,makeup:0,shoes:0};applyLook();renderItems();toast("Образ сброшен");};
+    document.getElementById("save").onclick=()=>{
+      localStorage.setItem("modnyy-kuturyer-look",JSON.stringify(selected));
+      toast("Образ сохранён!");
+    };
+    document.getElementById("finish").onclick=()=>toast("Замечательный образ — ты победила!");
+    try {const saved=JSON.parse(localStorage.getItem("modnyy-kuturyer-look"));if(saved)selected=saved;}catch(e){}
+    renderItems();applyLook();
+  </script>
+</body>
+</html>
